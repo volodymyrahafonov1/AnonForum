@@ -1,0 +1,71 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model AnonForum.Models.ThreadMessageModel
+
+@{
+    ViewData["Title"] = "Thread: " + Model.thread.Name;
+}
+
+<div>
+    <div>
+        <a class="btn btn-warning" asp-controller="Board" asp-action="Index" asp-route-b=@Model.boards.Find(x => x.Id == Model.thread.BoardOnId).BoardSymbols>До борди</a>
+        <div style="display: inline-block;
+            border: 1px solid #808080;
+            background-color: #feedca;
+            max-width: 100%;
+            margin-bottom: 10px;
+            margin-top: 10px;
+            padding: 10px;">
+            <h2>У треді: @Model.thread.Name</h2>
+            <br />
+            <h3>@Model.thread.Description</h3>
+        </div>
+    </div>
+    
+    <div>
+        <div style="display: inline-block;
+            border: 1px solid #808080;
+            background-color: 	#fff8ea;
+            width: 50%;
+            margin-bottom: 10px;
+            margin-top: 10px;
+            padding: 10px;">
+            <form asp-action="AddMessage" asp-route-id=@Model.thread.Id method="post">
+                <div>
+                    <h5>Напишіть повідомлення</h5>
+                </div>
+                <div class="form-group">
+                    <label for="Name">Повідомлення</label>
+                    <input type="text" value="" name="MessageText" />
+                </div>
+                <div style="margin-top: 10px;">
+                    <button type="submit" class="btn btn-primary">Надіслати</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @if (!Model.messages.Any())
+    {
+        <div>
+            <h3>Повідомлень немає...</h3>
+        </div>    
+    }
+    <div>
+        @foreach (var m in Model.messages)
+        {
+            <div style="    display: inline-block;
+            border: 1px solid #808080;
+                background-color: #fef1d5;
+            max-width: 60%;
+            margin-bottom: 5px;
+            margin-top: 5px;
+            padding:10px ;">
+                <h6>Аноним Id:@m.Id, Дата:@m.createdOn</h6>
+                <h5>@m.MessageText</h5>
+            </div>
+        }
+    </div>
+    
+</div>

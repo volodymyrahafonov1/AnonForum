@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@model AnonForum.Models.HomeModel;
+
+<div class="text-center">
+    <h1 class="display-4">Вітаємо на анонімному форумі</h1>
+    <h1 class="display-4 text-danger-emphasis">AnFor</h1>
+    <h3>Активні борди</h3>
+    @foreach (var item in Model.boards)
+    {
+        <h5><a asp-controller="Board" asp-route-b=@item.BoardSymbols>@item.BoardName /@(item.BoardSymbols)/</a></h5>
+    }
+</div>
